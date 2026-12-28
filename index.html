@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANGAD TOP-UP</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090b12;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ text-align:center;padding:22px;
+ background:#171923;border-bottom:2px solid red;
+}
+h1{color:#ff4545}
+.container{max-width:480px;margin:auto;padding:18px}
+.banner{
+ text-align:center;padding:25px;
+ border:1px solid red;border-radius:15px;
+ background:linear-gradient(135deg,#50101c,#111827);
+}
+input{
+ width:100%;padding:14px;margin:10px 0;
+ border-radius:8px;border:1px solid #555;
+ background:#171c27;color:white;font-size:16px;
+}
+.packages{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.package{
+ background:#171c27;border:2px solid #444;
+ border-radius:10px;padding:18px 5px;
+ text-align:center;cursor:pointer;
+}
+.package b{color:#ff5555}
+.selected{border-color:red;background:#38151c}
+button{
+ width:100%;padding:15px;margin-top:20px;
+ background:#f33636;color:white;
+ border:0;border-radius:9px;font-size:17px;
+ font-weight:bold;
+}
+#result{
+ display:none;background:#10271d;
+ border:1px solid #31ce80;
+ border-radius:10px;padding:18px;margin-top:20px;
+}
+footer{text-align:center;color:#999;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>🔥 ANGAD TOP-UP 🔥</h1>
+<p>Free Fire Demo Diamond Store</p>
+</header>
+
+<div class="container">
+<div class="banner">
+<h2>💎 DIAMOND TOP-UP 💎</h2>
+<p>Select Your Package</p>
+</div>
+
+<h3>Enter Player UID</h3>
+<input id="uid" type="number" placeholder="Enter Free Fire UID">
+
+<h3>Select Diamonds</h3>
+<div class="packages">
+<div class="package" onclick="choose(this,100,10)">
+💎 100 Diamonds<br><b>₹10</b>
+</div>
+<div class="package" onclick="choose(this,310,30)">
+💎 310 Diamonds<br><b>₹30</b>
+</div>
+<div class="package" onclick="choose(this,520,50)">
+💎 520 Diamonds<br><b>₹50</b>
+</div>
+<div class="package" onclick="choose(this,1060,100)">
+💎 1060 Diamonds<br><b>₹100</b>
+</div>
+</div>
+
+<button onclick="order()">CONFIRM DEMO ORDER</button>
+<div id="result"></div>
+</div>
+
+<footer>
+ANGAD TOP-UP ❤️<br>
+Unofficial demo website. Not affiliated with Garena.
+No real payment or diamonds provided.
+</footer>
+
+<script>
+let diamonds=0,price=0;
+
+function choose(el,d,p){
+ document.querySelectorAll('.package')
+ .forEach(x=>x.classList.remove('selected'));
+ el.classList.add('selected');
+ diamonds=d;price=p;
+}
+
+function order(){
+ let uid=document.getElementById('uid').value;
+ if(!/^\d{5,15}$/.test(uid)){
+ alert("Enter a valid demo UID");return;
+ }
+ if(!diamonds){
+ alert("Select a diamond package");return;
+ }
+ let result=document.getElementById('result');
+ result.style.display="block";
+ result.innerHTML=
+ "<h2>✅ Demo Order Successful!</h2>"+
+ "<p>UID: "+uid+"</p>"+
+ "<p>Diamonds: "+diamonds+"</p>"+
+ "<p>Demo Price: ₹"+price+"</p>"+
+ "<p>No real payment or diamonds are provided.</p>";
+}
+</script>
+</body>
+</html>
